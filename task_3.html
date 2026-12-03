@@ -1,0 +1,82 @@
+<html lang="en">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+</head>
+<html>
+
+<body>
+<h2>Student Registration Form</h2>
+<form action="register.php" method="post">
+
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" name="name" required placeholder="Enter your full name"><br><br>
+
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" required placeholder="Enter your username"><br><br>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required placeholder="Enter your email"><br><br>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required placeholder="Enter your password"><br><br>
+
+    <label for="confirm_password">Confirm Password:</label>
+    <input type="password" id="confirm_password" name="confirm_password" required placeholder="Confirm your password"><br><br>
+
+    <label for="dob">Date of Birth:</label>
+    <input type="date" id="dob" name="dob" required placeholder="Enter your date of birth"><br><br>
+
+    <label for="address">Address</label>
+    <textarea id="address" name="address" rows="4" cols="50" required placeholder="Enter your address"></textarea><br><br>
+
+    <label for="gender">Gender:</label>
+    <input type="radio" id="male" name="gender" value="male" required>
+    <label for="male">Male</label>
+    <input type="radio" id="female" name="gender" value="female" required>
+    <label for="female">Female</label>   
+    <input type="radio" id="other" name="gender" value="other" required>
+    <label for="other">Other</label> <br><br>
+
+    <h3>Technical Skills</h3>
+    <input type="checkbox" id="html" name="skills[]" value="html">
+    <label for="html">HTML</label>
+    <input type="checkbox" id="css" name="skills[]" value="css">
+    <label for="css">CSS</label>
+    <input type="checkbox" id="js" name="skills[]" value="js">
+    <label for="js">JavaScript</label>
+    <input type="checkbox" id="php" name="skills[]" value="php">
+    <label for="php">PHP</label> <br><br>
+
+   
+
+    <label for="state" >State:</label>
+    <select id="state" name="state" required>
+        <option value="">Select State</option>
+        <option value="California">Andhra Pradesh</option>
+        <option value="Texas">Karnataka</option>
+        <option value="New York">Tamil Nadu</option>
+        <option value="Florida">Kerala</option>
+        <option value="Illinois">Maharashtra</option>
+    </select><br><br>
+
+    <label for="course" >Course:</label>
+    <select id="course" name="course" required>
+        <option value="">Select Course</option>
+        <option value="B.Tech">B.Tech</option>
+        <option value="M.Tech">M.Tech</option>
+        <option value="MBA">MBA</option>
+        <option value="BBA">BBA</option>
+        <option value="BCA">BCA</option> 
+    </select><br><br>
+
+
+     <input type="submit" value="Register">
+    <input type="reset" value="Reset">
+</form>
+
+
+    
+</body>
+</html>
