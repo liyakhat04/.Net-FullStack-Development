@@ -1,0 +1,68 @@
+fieldset {
+    width: 350px;
+    padding: 25px;
+    border-radius: 30px;
+    box-shadow: 20px 20px 50px rgb(189, 67, 138);
+    background-color: rgba(255, 255, 255, 0.85);
+}
+
+input {
+    font-family: 'Times New Roman', Times, serif;
+    padding: 12px;
+    border-radius: 15px;
+    border: 2px solid green;
+    width: 90%;
+}
+
+body {
+    background-image: url(https://tse1.mm.bing.net/th/id/OIP.3dl5AtsLXJkExHrwaQ4aKwHaEJ?r=0&pid=Api&h=220&P=0);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    height: 100vh;
+}
+
+legend {
+    color: rgb(68, 55, 183);
+    font-size: 30px;
+    font-weight: bold;
+}
+
+legend::first-letter {
+    font-size: 60px;
+    color: chartreuse;
+    font-style: italic;
+}
+
+label {
+    font-size: 22px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+input::placeholder {
+    font-size: 15px;
+}
+
+button {
+    font-style: italic;
+    padding: 10px 18px;
+    font-size: 19px;
+    border: 2px solid green;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #d9f7be;
+}
+
+form {
+    display: flex;
+    align-items: center;
+}

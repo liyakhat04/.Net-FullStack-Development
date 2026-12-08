@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+</head>
+<body>
+    <form onsubmit="getforminfo(event)">
+        <fieldset>
+            <legend>Registration Form</legend>
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Full Name" required>
+            <br><br>
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Username" required>
+            <br><br>
+            <label for="phNo">Phone Number</label>
+            <input type="tel" id="phNo" name="phone" pattern="[6-9][0-9]{9}" placeholder="10-digit Phone Number" required>
+            <br><br>
+            <label for="address">Address</label>
+            <textarea name="address" id="address" rows="4" cols="22" required></textarea>
+            <br><br>
+            <label for="password">Enter Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            <br><br>
+            <label for="Confirm">Confirm Password</label>
+            <input type="password" id="Confirm" name="confirm" placeholder="Confirm password" required>
+            <br><br>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Email Address" required>
+            <br><br>
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" required>
+            <br><br>
+            Gender:
+            <input type="radio" id="male" name="gender" value="Male" required>
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" value="Female">
+            <label for="female">Female</label>
+            <input type="radio" id="other" name="gender" value="Other">
+            <label for="other">Other</label>
+            <br><br>
+            Select Skills:
+            <input type="checkbox" id="html" name="skills" value="HTML">
+            <label for="html">HTML</label>
+            <input type="checkbox" id="css" name="skills" value="CSS">
+            <label for="css">CSS</label>
+            <input type="checkbox" id="js" name="skills" value="JavaScript">
+            <label for="js">JavaScript</label>
+            <input type="checkbox" id="java" name="skills" value="Java">
+            <label for="java">Java</label>
+            <br><br>
+            <label for="state">Select State</label>
+            <select name="state" id="state" required>
+                <option value="">Choose state</option>
+                <option value="AP">AP</option>
+                <option value="TS">TS</option>
+                <option value="KA">KA</option>
+            </select>
+            <br><br>
+            <label for="course">Select Course</label>
+            <select name="course" id="course" required>
+                <option value="">Choose course</option>
+                <option value="java">Java</option>
+                <option value="python">Python</option>
+                <option value="js">JavaScript</option>
+            </select>
+            <br><br>
+            <label for="qualification">Select Qualification</label>
+            <select name="qualification" id="qualification" required>
+                <option value="">Choose Qualification</option>
+                <option value="10th">10th</option>
+                <option value="inter">Inter</option>
+                <option value="Btech">B.Tech</option>
+            </select>
+            <br><br>
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+            <p>Already registered? <a href="login.html">Login here</a></p>
+        </fieldset>
+    </form>
+
+    <script>
+        let fullname = document.getElementById("fullname");
+        let username = document.getElementById("username");
+        let phoneno = document.getElementById("phNo");
+        let address = document.getElementById("address");
+        let password = document.getElementById("password");
+        let confirmpassword = document.getElementById("Confirm");
+        let email = document.getElementById("email");
+        let dob = document.getElementById("dob");
+        let gender = document.getElementsByName("gender");
+        let skills = document.getElementsByName("skills");
+        let state = document.getElementById("state");
+        let course = document.getElementById("course");
+        let qualification = document.getElementById("qualification");
+
+        function getforminfo(e) {
+            e.preventDefault();
+
+            if (password.value !== confirmpassword.value) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            localStorage.setItem("fullname", fullname.value.trim());
+            localStorage.setItem("username", username.value.trim());
+            localStorage.setItem("phone", phoneno.value.trim());
+            localStorage.setItem("address", address.value.trim());
+            localStorage.setItem("email", email.value.trim());
+            localStorage.setItem("dob", dob.value);
+            localStorage.setItem("Password", password.value);
+            localStorage.setItem("state", state.value);
+            localStorage.setItem("course", course.value);
+            localStorage.setItem("qualification", qualification.value);
+
+            gender.forEach((input) => {
+                if (input.checked) {
+                    localStorage.setItem("Gender", input.value);
+                }
+            });
+
+            let selectedSkills = [];
+            skills.forEach((input) => {
+                if (input.checked) {
+                    selectedSkills.push(input.value);
+                }
+            });
+            localStorage.setItem("Skills", JSON.stringify(selectedSkills));
+
+            alert("Registration successful!");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>
