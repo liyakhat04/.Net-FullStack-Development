@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Course Information</title>
+
+</head>
+
+
+
+<body>
+
+    <h1>College Course Information</h1>
+
+    <table>
+        <colgroup>
+            <col span="3" style="background-color: #3969c3;"">
+            <col span="3" style="background-color: #cd47bb;">
+            <col span="2" style="background-color: #59ff00;">
+        </colgroup>
+
+        <thead>
+            <tr>
+                <th colspan="3">Course Information</th>
+                <th colspan="3">Academic Details</th>
+                <th colspan="2">Enrollment Details</th>
+            </tr>
+
+            <tr>
+                <th>Course Image</th>
+                <th>Course Name</th>
+                <th>Course Code</th>
+                <th>Faculty</th>
+                <th>Duration</th>
+                <th>Mode</th>
+                <th>Fees</th>
+                <th>Enrolled Students</th>
+            </tr>
+        </thead>
+
+        <!-- Table Body -->
+        <tbody>
+
+            <tr>
+                <td>
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
+                         alt="Java">
+                </td>
+                <td>Java Programming</td>
+                <td>CSE101</td>
+                <td rowspan="2">Mr. Ravi Kumar</td>
+                <td>12 Weeks</td>
+                <td rowspan="2">Offline</td>
+                <td>₹4,000</td>
+                <td>60</td>
+            </tr>
+
+            <tr>
+                <td>
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg"
+                         alt="Spring Boot">
+                </td>
+                <td>Spring Boot Development</td>
+                <td>CSE102</td>
+                <td>10 Weeks</td>
+                <td>₹5,000</td>
+                <td>45</td>
+            </tr>
+
+            <tr>
+                <td>
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+                         alt="Python">
+                </td>
+                <td>Python Programming</td>
+                <td>CSE103</td>
+                <td rowspan="2">Ms. Priya Sharma</td>
+                <td>8 Weeks</td>
+                <td rowspan="2">Online</td>
+                <td>₹3,000</td>
+                <td>55</td>
+            </tr>
+
+            <tr>
+                <td>
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg"
+                         alt="TensorFlow">
+                </td>
+                <td>Machine Learning</td>
+                <td>CSE104</td>
+                <td>12 Weeks</td>
+                <td>₹6,000</td>
+                <td>40</td>
+            </tr>
+
+            <tr>
+                <td>
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+                         alt="React">
+                </td>
+                <td>Web Development</td>
+                <td>CSE105</td>
+                <td>Mr. Arjun Reddy</td>
+                <td>10 Weeks</td>
+                <td>Hybrid</td>
+                <td>₹4,500</td>
+                <td>50</td>
+            </tr>
+
+        </tbody>
+
+        <!-- Table Footer -->
+        <tfoot>
+            <tr>
+                <td colspan="6">Total Courses: 5</td>
+                <td>₹22,500</td>
+                <td>250</td>
+            </tr>
+
+            <tr>
+                <td colspan="8">
+                    Total Course Enrollments: 250
+                </td>
+            </tr>
+        </tfoot>
+
+    </table>
+
+</body>
+</html>
