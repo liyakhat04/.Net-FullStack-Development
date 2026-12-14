@@ -1,0 +1,39 @@
+[Required] Validation enabled for property: id
+[Required] Validation enabled for property: name
+[Required] Validation enabled for property: email
+[LogClass] Class decorated: Employee
+
+========== EMPLOYEE MANAGEMENT APPLICATION ==========
+Organization: TechNova Solutions | Established: 2018 | Hiring: true
+Department added: Engineering (Department ID: 10) - Hyderabad
+[Required] Validation passed: id
+[Required] Validation passed: name
+[Required] Validation passed: email
+[LogMethod] Executing method: addEmployee
+Ananya Rao added successfully.
+[Required] Validation passed: id
+[Required] Validation passed: name
+[Required] Validation passed: email
+[LogMethod] Executing method: addEmployee
+Rahul Kumar added successfully.
+Manager: Priya Sharma | Team: Ananya Rao, Rahul Kumar
+[LogMethod] Executing method: addEmployee
+Priya Sharma added successfully.
+
+--- Employee Operations ---
+[LogMethod] Executing method: updateSalary
+Salary updated for Rahul Kumar.
+Ananya Rao's status changed to On Leave.
+Search result: Priya Sharma | priya@technova.com | Salary: ₹95000 | Active
+
+--- Employee Directory ---
+Ananya Rao | ananya@technova.com | Salary: ₹65000 | On Leave
+Rahul Kumar | rahul@technova.com | Salary: ₹62000 | Active
+Priya Sharma | priya@technova.com | Salary: ₹95000 | Active
+Total employees: 3
+
+--- Required Property Validation Demo ---
+[Required] Validation passed: id
+Expected validation error caught: [Required] Validation failed: name is required.
+
+========== APPLICATION COMPLETED ==========
