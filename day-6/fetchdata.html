@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch Data by Using APIs</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+        }
+        .card h1,
+        .card h2,
+        .card h3,
+        .card p {
+            margin-top: 5px;
+            margin-bottom: 5px;
+        }
+        img {
+            height: 200px;
+            width: 200px;
+            object-fit: contain;
+            align-self: center;
+            margin-top: 10px;
+        }
+        .card {
+            display: flex;
+            flex-direction: column;
+            margin: 25px;
+            background-color: rgb(220, 235, 135);
+            width: 300px;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: rgb(184, 24, 193);
+            font-size: 22px;
+        }
+        h3 {
+            color: #006666;
+            font-size: 16px;
+        }
+        h2 {
+            color: blue;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <p id="status">Loading products...</p>
+
+    <script>
+        let body = document.querySelector("body");
+        let statusText = document.getElementById("status");
+
+        fetch("https://dummyjson.com/products")
+            .then((response) => response.json())
+            .then((data) => {
+                statusText.remove();
+                data.products.forEach((product) => {
+                    let container = document.createElement("div");
+                    container.className = "card";
+
+                    let title = document.createElement("h1");
+                    let description = document.createElement("p");
+                    let rating = document.createElement("h3");
+                    let discountPercentage = document.createElement("h2");
+                    let price = document.createElement("h2");
+                    let category = document.createElement("h3");
+                    let brand = document.createElement("h3");
+                    let thumbnail = document.createElement("img");
+
+                    title.textContent = product.title;
+                    description.textContent = `Description: ${product.description}`;
+                    rating.textContent = `Rating: ${product.rating} / 5`;
+                    discountPercentage.textContent = `Discount: ${product.discountPercentage}%`;
+                    price.textContent = `Price: $${product.price}`;
+                    category.textContent = `Category: ${product.category}`;
+                    brand.textContent = `Brand: ${product.brand || "N/A"}`;
+                    thumbnail.src = product.thumbnail;
+                    thumbnail.alt = product.title;
+
+                    container.append(
+                        title,
+                        description,
+                        rating,
+                        discountPercentage,
+                        price,
+                        category,
+                        brand,
+                        thumbnail
+                    );
+                    body.appendChild(container);
+                });
+            })
+            .catch((err) => {
+                statusText.textContent = "Failed to load products.";
+                console.error(err);
+            });
+    </script>
+</body>
+</html>
