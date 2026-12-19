@@ -1,0 +1,35 @@
+<section class="details">
+
+  @if (student) {
+
+    <div class="details-card">
+
+      <img [src]="student.image" [alt]="student.name">
+
+      <h1>{{ student.name }}</h1>
+
+      <p><strong>Student ID:</strong> {{ student.id }}</p>
+
+      <p><strong>Roll Number:</strong> {{ student.rollNumber }}</p>
+
+      <p><strong>Department:</strong> {{ student.department }}</p>
+
+      <p><strong>Email:</strong> {{ student.email }}</p>
+
+      <p><strong>Academic Year:</strong> {{ student.year }}</p>
+
+      <a routerLink="/students" class="btn">
+        Back to Students
+      </a>
+
+    </div>
+
+  } @else {
+
+    <h2>Student Not Found!</h2>
+
+    <a routerLink="/students">Go Back</a>
+
+  }
+
+</section>

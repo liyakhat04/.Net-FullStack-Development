@@ -1,0 +1,35 @@
+.students {
+  padding: 40px;
+  text-align: center;
+  background: #f1f5f9;
+  min-height: 65vh;
+}
+
+.students h1 {
+  color: #1e293b;
+}
+
+.filters {
+  margin: 25px;
+}
+
+.filters a {
+  display: inline-block;
+  margin: 8px;
+  padding: 10px 20px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.filters a:hover {
+  background: #1d4ed8;
+}
+
+.student-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}

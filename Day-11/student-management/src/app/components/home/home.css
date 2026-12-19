@@ -1,0 +1,26 @@
+.home {
+  text-align: center;
+  padding: 120px 20px;
+  background: #f1f5f9;
+  min-height: 55vh;
+}
+
+h1 {
+  font-size: 36px;
+  color: #1e293b;
+}
+
+p {
+  font-size: 18px;
+  color: #64748b;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+}
