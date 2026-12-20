@@ -1,0 +1,37 @@
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm border-start border-4 border-primary h-100">
+      <div class="card-body d-flex align-items-center justify-content-between">
+        <div>
+          <div class="text-muted small text-uppercase fw-semibold">Total Appointments</div>
+          <div class="display-6 fw-bold text-primary">{{ totalAppointments }}</div>
+        </div>
+        <i class="bi bi-calendar2-week fs-1 text-primary opacity-25"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm border-start border-4 border-success h-100">
+      <div class="card-body d-flex align-items-center justify-content-between">
+        <div>
+          <div class="text-muted small text-uppercase fw-semibold">Confirmed Appointments</div>
+          <div class="display-6 fw-bold text-success">{{ confirmedAppointments }}</div>
+        </div>
+        <i class="bi bi-check-circle-fill fs-1 text-success opacity-25"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm border-start border-4 border-danger h-100">
+      <div class="card-body d-flex align-items-center justify-content-between">
+        <div>
+          <div class="text-muted small text-uppercase fw-semibold">Cancelled Appointments</div>
+          <div class="display-6 fw-bold text-danger">{{ cancelledAppointments }}</div>
+        </div>
+        <i class="bi bi-x-circle-fill fs-1 text-danger opacity-25"></i>
+      </div>
+    </div>
+  </div>
+</div>

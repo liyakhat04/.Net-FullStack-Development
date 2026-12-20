@@ -1,0 +1,20 @@
+<footer class="bg-dark text-light py-4 mt-5 border-top border-secondary">
+  <div class="container">
+    <div class="row g-3 align-items-center small">
+      <div class="col-md-6">
+        <div class="fw-bold text-white mb-1">{{ hospitalName }}</div>
+        <div class="text-secondary">
+          <i class="bi bi-geo-alt me-1"></i>{{ address }}
+        </div>
+      </div>
+      <div class="col-md-6 text-md-end text-secondary">
+        <div>
+          <i class="bi bi-telephone me-1"></i>{{ contactPhone }}
+          <span class="mx-2">|</span>
+          <i class="bi bi-envelope me-1"></i>{{ contactEmail }}
+        </div>
+        <div class="mt-1">&copy; {{ currentYear }} {{ hospitalName }}. All rights reserved.</div>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,62 @@
+<div class="container">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">Appointments Dashboard</h2>
+      <p class="text-muted small mb-0">
+        Book consultations, monitor status totals, and manage patient appointments.
+      </p>
+    </div>
+
+    <!-- Parent Controls using @ViewChild to call Child Component Methods -->
+    <div class="d-flex flex-wrap gap-2">
+      <button
+        type="button"
+        class="btn btn-outline-primary btn-sm"
+        (click)="focusChildPatientName()"
+      >
+        <i class="bi bi-cursor-text me-1"></i>Focus Patient Name
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-danger btn-sm"
+        (click)="clearChildForm()"
+      >
+        <i class="bi bi-eraser me-1"></i>Clear Appointment Form
+      </button>
+    </div>
+  </div>
+
+  <!-- Feedback Alert -->
+  <div
+    *ngIf="statusMessage"
+    class="alert alert-dismissible fade show d-flex align-items-center"
+    [ngClass]="statusType === 'success' ? 'alert-success' : 'alert-warning'"
+    role="alert"
+  >
+    <i
+      class="bi me-2"
+      [ngClass]="statusType === 'success' ? 'bi-check-circle-fill' : 'bi-info-circle-fill'"
+    ></i>
+    <div>{{ statusMessage }}</div>
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Close"
+      (click)="statusMessage = ''"
+    ></button>
+  </div>
+
+  <!-- Summary Child Component (@Input) -->
+  <app-appointment-summary [appointments]="appointments"></app-appointment-summary>
+
+  <!-- Form Child Component (@Output + @ViewChild) -->
+  <div class="mb-4">
+    <app-appointment-form (appointmentBooked)="onAppointmentBooked($event)"></app-appointment-form>
+  </div>
+
+  <!-- List Child Component (@Input + @Output) -->
+  <app-appointment-list
+    [appointments]="appointments"
+    (cancelAppointment)="onCancelAppointment($event)"
+  ></app-appointment-list>
+</div>
