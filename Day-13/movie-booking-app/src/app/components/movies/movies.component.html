@@ -1,0 +1,116 @@
+<div class="container" id="movies-section">
+  <!-- Hero / Filter Bar -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-4">
+      <div class="row g-3 align-items-end">
+        <div class="col-lg-5">
+          <h2 class="fw-bold mb-1">Now Showing &amp; Upcoming Movies</h2>
+          <p class="text-muted small mb-0">
+            Filter by language or status, pick a showtime, and book your seats instantly.
+          </p>
+        </div>
+
+        <!-- Language Dropdown (*ngFor) -->
+        <div class="col-sm-6 col-lg-3">
+          <label for="languageSelect" class="form-label fw-semibold small mb-1">
+            Filter by Language
+          </label>
+          <select
+            id="languageSelect"
+            class="form-select"
+            [(ngModel)]="selectedLanguage"
+          >
+            <option *ngFor="let lang of languages" [value]="lang">
+              {{ lang }}
+            </option>
+          </select>
+        </div>
+
+        <!-- Status Dropdown (*ngFor) -->
+        <div class="col-sm-6 col-lg-3">
+          <label for="statusSelect" class="form-label fw-semibold small mb-1">
+            Filter by Status
+          </label>
+          <select
+            id="statusSelect"
+            class="form-select"
+            [(ngModel)]="selectedStatus"
+          >
+            <option *ngFor="let status of statuses" [value]="status">
+              {{ status }}
+            </option>
+          </select>
+        </div>
+
+        <div class="col-lg-1 d-grid">
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            (click)="resetFilters()"
+            title="Reset Filters"
+          >
+            <i class="bi bi-arrow-counterclockwise"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Confirmation Alert (*ngIf) -->
+  <div
+    *ngIf="bookingMessage"
+    class="alert alert-success alert-dismissible fade show d-flex align-items-center"
+    role="alert"
+  >
+    <i class="bi bi-check-circle-fill me-2"></i>
+    <div>{{ bookingMessage }}</div>
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Close"
+      (click)="bookingMessage = ''"
+    ></button>
+  </div>
+
+  <!-- Empty State Alert (*ngIf) -->
+  <div
+    *ngIf="filteredMovies.length === 0"
+    class="alert alert-info text-center py-5 shadow-sm"
+    role="alert"
+  >
+    <i class="bi bi-film display-4 d-block mb-2"></i>
+    <h4 class="fw-bold">No Movies Found</h4>
+    <p class="mb-3">No movies match the selected language and status filters.</p>
+    <button class="btn btn-primary btn-sm" (click)="resetFilters()">
+      Show All Movies
+    </button>
+  </div>
+
+  <!-- Responsive Movie Grid (*ngFor) -->
+  <div
+    *ngIf="filteredMovies.length > 0"
+    class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"
+  >
+    <div class="col" *ngFor="let movie of filteredMovies">
+      <app-movie-card
+        [movie]="movie"
+        (bookTicket)="onBookTicket($event)"
+        (inspectMovie)="onInspectMovie($event)"
+      ></app-movie-card>
+    </div>
+  </div>
+
+  <!-- Selected Movie Debug Panel (json pipe) -->
+  <div class="card border-0 shadow-sm mt-5" id="debug-section" *ngIf="selectedMovieForDebug">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+      <span class="fw-semibold">
+        <i class="bi bi-braces text-warning me-2"></i>
+        Selected Movie Debug Info (Angular <code>json</code> Pipe)
+      </span>
+      <span class="badge bg-secondary">ID #{{ selectedMovieForDebug.id }}</span>
+    </div>
+    <div class="card-body bg-light">
+      <pre class="mb-0 small text-dark">{{ selectedMovieForDebug | json }}</pre>
+    </div>
+  </div>
+</div>
