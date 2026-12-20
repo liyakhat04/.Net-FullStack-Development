@@ -1,0 +1,114 @@
+<div class="container">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">Explore TV Shows</h2>
+      <p class="text-muted small mb-0">
+        {{ isSearchMode ? 'Showing search results for "' + searchQuery + '"' : 'Browse popular TV series from TVmaze' }}
+      </p>
+    </div>
+    <span class="badge bg-dark fs-6 px-3 py-2 align-self-start align-self-md-center">
+      {{ filteredShows.length }} Shows
+    </span>
+  </div>
+
+  <!-- Search & Filters Card -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+      <form (ngSubmit)="onSearch()" class="row g-3 mb-3">
+        <div class="col-md-8 col-lg-9">
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input
+              type="text"
+              class="form-control"
+              name="searchQuery"
+              [(ngModel)]="searchQuery"
+              placeholder="Search TV shows (e.g., batman, breaking bad, sherlock)..."
+            />
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-3 d-flex gap-2">
+          <button type="submit" class="btn btn-primary flex-grow-1">
+            Search
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="clearSearch()">
+            Clear
+          </button>
+        </div>
+      </form>
+
+      <div class="row g-3">
+        <!-- Language Filter -->
+        <div class="col-sm-6 col-lg-3">
+          <label class="form-label small fw-semibold mb-1">Language</label>
+          <select class="form-select form-select-sm" [(ngModel)]="selectedLanguage">
+            <option value="All">All Languages</option>
+            <option *ngFor="let lang of languages" [value]="lang">{{ lang }}</option>
+          </select>
+        </div>
+
+        <!-- Genre Filter -->
+        <div class="col-sm-6 col-lg-3">
+          <label class="form-label small fw-semibold mb-1">Genre</label>
+          <select class="form-select form-select-sm" [(ngModel)]="selectedGenre">
+            <option value="All">All Genres</option>
+            <option *ngFor="let genre of genres" [value]="genre">{{ genre }}</option>
+          </select>
+        </div>
+
+        <!-- Rating Filter -->
+        <div class="col-sm-6 col-lg-3">
+          <label class="form-label small fw-semibold mb-1">Rating</label>
+          <select class="form-select form-select-sm" [(ngModel)]="selectedRating">
+            <option value="All">All Ratings</option>
+            <option value="9+">9.0+ (Outstanding)</option>
+            <option value="8+">8.0+ (Excellent)</option>
+            <option value="6+">6.0+ (Good)</option>
+            <option value="below6">Below 6.0 (Average)</option>
+            <option value="unrated">Not Rated</option>
+          </select>
+        </div>
+
+        <!-- Status Filter -->
+        <div class="col-sm-6 col-lg-3">
+          <label class="form-label small fw-semibold mb-1">Status</label>
+          <select class="form-select form-select-sm" [(ngModel)]="selectedStatus">
+            <option value="All">All Statuses</option>
+            <option *ngFor="let st of statuses" [value]="st">{{ st }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="text-muted mt-3">Fetching TV shows...</p>
+  </div>
+
+  <!-- Error Alert -->
+  <div *ngIf="!isLoading && errorMessage" class="alert alert-danger d-flex align-items-center justify-content-between" role="alert">
+    <div>
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+    </div>
+    <button class="btn btn-sm btn-outline-danger" (click)="loadAllShows()">Retry</button>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && !errorMessage && filteredShows.length === 0" class="alert alert-info text-center py-5 shadow-sm">
+    <i class="bi bi-tv display-4 d-block mb-2"></i>
+    <h4 class="fw-bold">No Shows Found</h4>
+    <p class="mb-3">Try adjusting your search term or resetting the filters.</p>
+    <button class="btn btn-primary btn-sm" (click)="clearSearch()">Reset Search &amp; Filters</button>
+  </div>
+
+  <!-- Shows Grid -->
+  <div *ngIf="!isLoading && !errorMessage && filteredShows.length > 0" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    <div class="col" *ngFor="let show of filteredShows">
+      <app-show-card [show]="show"></app-show-card>
+    </div>
+  </div>
+</div>

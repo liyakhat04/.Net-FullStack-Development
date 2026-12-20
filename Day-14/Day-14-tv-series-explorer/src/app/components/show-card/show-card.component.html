@@ -1,0 +1,50 @@
+<div class="card h-100 border-0 shadow-sm show-card">
+  <div class="position-relative">
+    <img
+      [src]="show.image?.medium || fallbackImage"
+      [alt]="show.name"
+      class="card-img-top show-poster"
+      loading="lazy"
+    />
+    <span class="badge position-absolute top-0 end-0 m-2 px-2 py-1" [ngClass]="statusBadgeClass">
+      {{ show.status | showStatus }}
+    </span>
+  </div>
+
+  <div class="card-body d-flex flex-column">
+    <h5 class="card-title fw-bold mb-2 text-truncate" [title]="show.name">
+      {{ show.name }}
+    </h5>
+
+    <div class="small text-muted mb-2">
+      <i class="bi bi-translate me-1"></i>
+      <strong>Language:</strong> {{ show.language || 'Unknown' }}
+    </div>
+
+    <div class="small text-muted mb-2">
+      <i class="bi bi-tags me-1"></i>
+      <strong>Genres:</strong> {{ show.genres | genreFormat }}
+    </div>
+
+    <div class="small mb-2 d-flex align-items-center gap-2 flex-wrap">
+      <span class="badge bg-warning text-dark">
+        <i class="bi bi-star-fill me-1"></i>
+        {{ show.rating?.average !== null && show.rating?.average !== undefined ? (show.rating.average | number:'1.1-1') : 'N/A' }}
+      </span>
+      <span class="badge bg-light text-dark border">
+        {{ show.rating?.average | ratingStatus }}
+      </span>
+    </div>
+
+    <div class="small text-muted mb-3">
+      <i class="bi bi-clock me-1"></i>
+      <strong>Runtime:</strong> {{ (show.runtime ?? show.averageRuntime) | runtimeFormat }}
+    </div>
+
+    <div class="mt-auto d-grid">
+      <button type="button" class="btn btn-primary btn-sm" (click)="viewDetails()">
+        <i class="bi bi-eye me-1"></i>View Details
+      </button>
+    </div>
+  </div>
+</div>

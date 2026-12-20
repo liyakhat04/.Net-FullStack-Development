@@ -1,0 +1,58 @@
+<div class="container py-4">
+  <div class="p-5 mb-4 bg-dark text-white rounded-4 shadow">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <span class="badge bg-info text-dark mb-3 px-3 py-2">
+          Powered by TVmaze REST API
+        </span>
+        <h1 class="display-5 fw-bold mb-3">Welcome to TV Series Explorer</h1>
+        <p class="lead text-light opacity-75 mb-4">
+          Discover top-rated TV series from around the world, search shows in real time,
+          filter by language, genre, rating, or airing status, and browse complete episode guides by season.
+        </p>
+        <button class="btn btn-info btn-lg fw-semibold px-4" (click)="exploreShows()">
+          <i class="bi bi-compass me-2"></i>Explore TV Shows
+        </button>
+      </div>
+      <div class="col-lg-4 text-center d-none d-lg-block">
+        <i class="bi bi-tv display-1 text-info opacity-75"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100 p-3">
+        <div class="card-body">
+          <i class="bi bi-search fs-2 text-primary mb-2 d-block"></i>
+          <h5 class="fw-bold">Live Search &amp; Filters</h5>
+          <p class="text-muted small mb-0">
+            Search the TVmaze catalog instantly and narrow results by language, genre, rating tier, and status.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100 p-3">
+        <div class="card-body">
+          <i class="bi bi-info-circle fs-2 text-success mb-2 d-block"></i>
+          <h5 class="fw-bold">Detailed Show Profiles</h5>
+          <p class="text-muted small mb-0">
+            Inspect ratings, formatted runtimes, genres, premier dates, summaries, and official show websites.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100 p-3">
+        <div class="card-body">
+          <i class="bi bi-list-ol fs-2 text-warning mb-2 d-block"></i>
+          <h5 class="fw-bold">Season Episode Guides</h5>
+          <p class="text-muted small mb-0">
+            Browse every episode for any series with air dates, runtimes, descriptions, and season filtering.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

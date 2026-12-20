@@ -1,0 +1,6 @@
+.episode-thumb {
+  height: 180px;
+  object-fit: cover;
+  width: 100%;
+  background-color: #1e293b;
+}
