@@ -1,0 +1,186 @@
+<div class="container">
+  <!-- Welcome Banner -->
+  <div class="p-4 mb-4 bg-white rounded-3 shadow-sm border-start border-4 border-primary">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <h2 class="fw-bold mb-1">
+          Welcome, {{ currentUser?.name || 'Admin' }}!
+        </h2>
+        <p class="text-muted mb-0">
+          Manage company employees, review workforce counts, and update records from the Admin Dashboard.
+        </p>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary" (click)="openAddForm()">
+          <i class="bi bi-person-plus-fill me-1"></i>Add Employee
+        </button>
+        <a routerLink="/admin/employees" class="btn btn-outline-secondary">
+          <i class="bi bi-list-ul me-1"></i>Full Directory
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body d-flex align-items-center justify-content-between">
+          <div>
+            <div class="text-muted small text-uppercase fw-semibold">Total Employees</div>
+            <div class="display-6 fw-bold text-primary">{{ employees.length }}</div>
+          </div>
+          <i class="bi bi-people-fill fs-1 text-primary opacity-25"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body d-flex align-items-center justify-content-between">
+          <div>
+            <div class="text-muted small text-uppercase fw-semibold">Active Staff</div>
+            <div class="display-6 fw-bold text-success">{{ activeEmployeesCount }}</div>
+          </div>
+          <i class="bi bi-person-check-fill fs-1 text-success opacity-25"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body d-flex align-items-center justify-content-between">
+          <div>
+            <div class="text-muted small text-uppercase fw-semibold">Departments</div>
+            <div class="display-6 fw-bold text-info">{{ departmentsCount }}</div>
+          </div>
+          <i class="bi bi-building fs-1 text-info opacity-25"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Employee Form (*ngIf) -->
+  <div class="card border-0 shadow-sm mb-4" *ngIf="showForm">
+    <div class="card-header bg-primary text-white fw-semibold">
+      {{ isEditMode ? 'Edit Employee' : 'Add New Employee' }}
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="saveEmployee()" class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Full Name</label>
+          <input
+            type="text"
+            class="form-control"
+            name="name"
+            [(ngModel)]="formEmployee.name"
+            placeholder="e.g., Kiran Kumar"
+            required
+          />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            name="email"
+            [(ngModel)]="formEmployee.email"
+            placeholder="kiran@company.com"
+            required
+          />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Department</label>
+          <input
+            type="text"
+            class="form-control"
+            name="department"
+            [(ngModel)]="formEmployee.department"
+            placeholder="Engineering"
+            required
+          />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Designation</label>
+          <input
+            type="text"
+            class="form-control"
+            name="designation"
+            [(ngModel)]="formEmployee.designation"
+            placeholder="Software Engineer"
+            required
+          />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Status</label>
+          <select class="form-select" name="status" [(ngModel)]="formEmployee.status">
+            <option value="Active">Active</option>
+            <option value="On Leave">On Leave</option>
+          </select>
+        </div>
+        <div class="col-md-4 d-flex align-items-end gap-2">
+          <button type="submit" class="btn btn-success">
+            <i class="bi bi-check-lg me-1"></i>{{ isEditMode ? 'Update' : 'Save' }}
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="cancelForm()">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Employee List Table (*ngFor) -->
+  <div class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+      <h5 class="mb-0 fw-bold">Employee List</h5>
+      <span class="badge bg-primary rounded-pill">{{ employees.length }} Records</span>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Status</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let emp of employees">
+            <td class="fw-semibold">#{{ emp.id }}</td>
+            <td>{{ emp.name }}</td>
+            <td>{{ emp.email }}</td>
+            <td>{{ emp.department }}</td>
+            <td>{{ emp.designation }}</td>
+            <td>
+              <span
+                class="badge"
+                [ngClass]="emp.status === 'Active' ? 'bg-success' : 'bg-warning text-dark'"
+              >
+                {{ emp.status }}
+              </span>
+            </td>
+            <td class="text-end">
+              <button
+                class="btn btn-sm btn-outline-primary me-2"
+                (click)="openEditForm(emp)"
+              >
+                <i class="bi bi-pencil-square me-1"></i>Edit
+              </button>
+              <button
+                class="btn btn-sm btn-outline-danger"
+                (click)="deleteEmployee(emp.id)"
+              >
+                <i class="bi bi-trash me-1"></i>Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

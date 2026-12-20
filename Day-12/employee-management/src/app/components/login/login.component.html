@@ -1,0 +1,70 @@
+<div class="container">
+  <div class="row justify-content-center align-items-center py-4">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow border-0">
+        <div class="card-header bg-dark text-white text-center py-3 rounded-top">
+          <h4 class="mb-0">
+            <i class="bi bi-shield-lock-fill text-info me-2"></i>Sign In
+          </h4>
+          <small class="text-secondary">Role-Based Employee Management</small>
+        </div>
+
+        <div class="card-body p-4">
+          <!-- Invalid Credentials Error Alert (*ngIf) -->
+          <div class="alert alert-danger d-flex align-items-center" role="alert" *ngIf="errorMessage">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <div>{{ errorMessage }}</div>
+          </div>
+
+          <form (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="email" class="form-label fw-semibold">Email Address</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  class="form-control"
+                  placeholder="Enter your email"
+                  [(ngModel)]="email"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="password" class="form-label fw-semibold">Password</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-key"></i></span>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  class="form-control"
+                  placeholder="Enter your password"
+                  [(ngModel)]="password"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Login
+              </button>
+            </div>
+          </form>
+
+          <hr class="my-4" />
+
+          <div class="bg-light rounded p-3 small text-muted">
+            <div class="fw-semibold text-dark mb-1">Demo Credentials:</div>
+            <div><strong>Admin:</strong> admin&#64;gmail.com / Admin&#64;123</div>
+            <div><strong>Employee:</strong> employee&#64;gmail.com / Employee&#64;123</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
