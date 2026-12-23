@@ -1,0 +1,152 @@
+<div class="container">
+  <div class="mb-3">
+    <a routerLink="/applications" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-arrow-left me-1"></i>Back to Applications
+    </a>
+  </div>
+
+  <div *ngIf="!application" class="alert alert-warning text-center py-4">
+    <h5 class="fw-bold mb-1">Application Not Found</h5>
+    <p class="small mb-0">The requested application record does not exist or was deleted.</p>
+  </div>
+
+  <div *ngIf="application" class="card border-0 shadow-sm overflow-hidden">
+    <div class="card-header bg-dark text-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <h3 class="h4 fw-bold mb-0">{{ application.personalInformation.fullName | uppercase }}</h3>
+        <small class="text-info">
+          Application #{{ application.id }} &bull; Submitted {{ application.submittedAt | date:'dd-MM-yyyy' }}
+        </small>
+      </div>
+      <span class="badge bg-info text-dark fs-6 px-3 py-2">
+        {{ application.professionalInformation.jobRole }}
+      </span>
+    </div>
+
+    <div class="card-body p-4">
+      <div class="row g-4">
+        <!-- Personal Info -->
+        <div class="col-md-6">
+          <h6 class="text-uppercase text-muted fw-bold small mb-2">Personal Information</h6>
+          <ul class="list-group list-group-flush small">
+            <li class="list-group-item d-flex justify-content-between px-0">
+              <span class="text-muted">Email</span>
+              <span class="fw-semibold">{{ application.personalInformation.email }}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between px-0">
+              <span class="text-muted">Phone</span>
+              <span class="fw-semibold">{{ application.personalInformation.phoneNumber }}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between px-0">
+              <span class="text-muted">Date of Birth</span>
+              <span class="fw-semibold">{{ application.personalInformation.dateOfBirth | date:'dd-MM-yyyy' }}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between px-0">
+              <span class="text-muted">Gender</span>
+              <span class="fw-semibold">{{ application.personalInformation.gender }}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between px-0">
+              <span class="text-muted">Location</span>
+              <span class="fw-semibold">
+                {{ application.personalInformation.city }} - {{ application.personalInformation.pinCode }}
+              </span>
+            </li>
+            <li class="list-group-item px-0">
+              <div class="text-muted">Address</div>
+              <div class="fw-semibold">{{ application.personalInformation.address }}</div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Education & Professional Info -->
+        <div class="col-md-6">
+          <h6 class="text-uppercase text-muted fw-bold small mb-2">Education &amp; Career</h6>
+          <ul class="list-group list-group-flush small">
+            <li class="list-group-item d-flex justify-content-between px-0">
+              <span class="text-muted">Qualification</span>
+              <span class="fw-semibold">
+                {{ application.educationalInformation.qualification }} ({{ application.educationalInformation.specialization }})
+              </span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between px-0">
+              <span class="text-muted">College</span>
+              <span class="fw-semibold">{{ application.educationalInformation.collegeName }}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between px-0">
+              <span class="text-muted">Graduation / Score</span>
+              <span class="fw-semibold">
+                {{ application.educationalInformation.graduationYear }} &bull;
+                {{ application.educationalInformation.percentage | number:'1.1-1' }}%
+              </span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between px-0">
+              <span class="text-muted">Experience</span>
+              <span class="fw-semibold">{{ application.professionalInformation | experienceSummary }}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between px-0">
+              <span class="text-muted">Expected Salary</span>
+              <span class="fw-semibold text-success">
+                {{ application.professionalInformation.expectedSalary | currency:'INR':'symbol':'1.0-0' }} / month
+              </span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between px-0">
+              <span class="text-muted">Preferred Location</span>
+              <span class="fw-semibold">{{ application.professionalInformation.preferredLocation | titlecase }}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between px-0" *ngIf="application.professionalInformation.noticePeriod">
+              <span class="text-muted">Notice Period</span>
+              <span class="fw-semibold">{{ application.professionalInformation.noticePeriod }}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between px-0">
+              <span class="text-muted">Portal Username</span>
+              <span class="fw-semibold">{{ application.accountInformation.username }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="my-4" />
+
+      <!-- Technical Skills -->
+      <div class="mb-4">
+        <h6 class="text-uppercase text-muted fw-bold small mb-2">Technical Skills</h6>
+        <div class="d-flex flex-wrap gap-2">
+          <span
+            class="badge bg-primary-subtle text-primary border px-3 py-2"
+            *ngFor="let skill of application.skills"
+          >
+            {{ skill.skillName }} &mdash; {{ skill.proficiency }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div>
+        <h6 class="text-uppercase text-muted fw-bold small mb-2">Project Details</h6>
+        <p class="text-muted small mb-0" *ngIf="application.projects.length === 0">
+          No projects listed.
+        </p>
+        <div class="row g-3" *ngIf="application.projects.length > 0">
+          <div class="col-md-6" *ngFor="let proj of application.projects">
+            <div class="card bg-light border-0 h-100">
+              <div class="card-body">
+                <h6 class="fw-bold mb-1">{{ proj.title }}</h6>
+                <div class="small text-primary mb-2">{{ proj.technologies }}</div>
+                <p class="small text-secondary mb-2">{{ proj.description }}</p>
+                <a
+                  *ngIf="proj.githubUrl"
+                  [href]="proj.githubUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-outline-dark"
+                >
+                  <i class="bi bi-github me-1"></i>GitHub Repo
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

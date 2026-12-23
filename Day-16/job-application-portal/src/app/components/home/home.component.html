@@ -1,0 +1,63 @@
+<div class="container py-4">
+  <div class="p-5 mb-4 bg-dark text-white rounded-4 shadow">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <span class="badge bg-info text-dark mb-3 px-3 py-2">
+          Hiring Across Engineering, QA &amp; Design
+        </span>
+        <h1 class="display-5 fw-bold mb-3">Welcome to the Online Job Application Portal</h1>
+        <p class="lead text-light opacity-75 mb-4">
+          Submit your complete candidate profile with personal, educational, and professional details,
+          showcase your technical skills and projects, and track submitted applications in one place.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-info btn-lg fw-semibold px-4" (click)="goToApply()">
+            <i class="bi bi-send-check me-2"></i>Apply Now
+          </button>
+          <a routerLink="/applications" class="btn btn-outline-light btn-lg px-4">
+            <i class="bi bi-card-list me-2"></i>View Applications
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-4 text-center d-none d-lg-block">
+        <i class="bi bi-person-workspace display-1 text-info opacity-75"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100 p-3">
+        <div class="card-body">
+          <i class="bi bi-ui-checks fs-2 text-primary mb-2 d-block"></i>
+          <h5 class="fw-bold">Validated Reactive Forms</h5>
+          <p class="text-muted small mb-0">
+            Structured nested FormGroups with built-in and reusable custom validators for instant feedback.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100 p-3">
+        <div class="card-body">
+          <i class="bi bi-layers fs-2 text-success mb-2 d-block"></i>
+          <h5 class="fw-bold">Dynamic Skills &amp; Projects</h5>
+          <p class="text-muted small mb-0">
+            Add up to 10 unique technical skills and multiple portfolio projects dynamically with FormArray.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100 p-3">
+        <div class="card-body">
+          <i class="bi bi-sliders fs-2 text-warning mb-2 d-block"></i>
+          <h5 class="fw-bold">Smart Conditional Fields</h5>
+          <p class="text-muted small mb-0">
+            Experience-specific fields and validation rules adapt automatically for Fresher vs. Experienced applicants.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
